@@ -10,7 +10,7 @@ const About = () => {
       id="about"
       className="
         relative overflow-hidden
-        bg-black px-6 py-28 md:px-20
+        bg-black px-5 py-16 sm:px-6 sm:py-24 md:px-12 lg:px-20 lg:py-28
         max-w-full mx-0
       "
     >
@@ -18,8 +18,9 @@ const About = () => {
       {/* Glow */}
       <div
         className="
+          pointer-events-none
           absolute left-1/2 top-40
-          h-[500px] w-[500px]
+          h-[280px] w-[280px] sm:h-[500px] sm:w-[500px]
           -translate-x-1/2
           rounded-full
           bg-cyan-500/10
@@ -30,6 +31,7 @@ const About = () => {
       {/* Grid */}
       <div
         className="
+          pointer-events-none
           absolute inset-0 opacity-[0.04]
           [background-image:linear-gradient(to_right,#ffffff22_1px,transparent_1px),linear-gradient(to_bottom,#ffffff22_1px,transparent_1px)]
           [background-size:60px_60px]
@@ -39,27 +41,27 @@ const About = () => {
       <div className="relative z-10 setid">
 
         {/* Heading */}
-        <p className="mb-4 text-sm uppercase tracking-[0.45em] text-white/40 hover:text-white-100">
+        <p className="mb-4 text-xs sm:text-sm uppercase tracking-[0.3em] sm:tracking-[0.45em] text-white/40 hover:text-white-100">
           About Me
         </p>
 
         <div className="overflow-hidden flex justify-between">
-    <div>
-          <h1
-            className="
-              about-heading
-              max-w-6xl
-              text-5xl font-black leading-[0.9]
-              text-white
-              md:text-8xl
-            "
-          >
-            Building scalable <br />
-            products with code & creativity
-          </h1>
+          <div>
+            <h1
+              className="
+                about-heading
+                max-w-6xl
+                text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl
+                font-black leading-[0.95] md:leading-[0.9]
+                text-white
+              "
+            >
+              Building scalable <br />
+              products with code & creativity
+            </h1>
           </div>
-          <div className='relative right-12 herocube'>
-          <HeroCube/>
+          <div className='hidden lg:block relative right-12 herocube'>
+            <HeroCube/>
           </div>
 
         </div>
@@ -67,8 +69,8 @@ const About = () => {
         {/* Main Layout */}
         <div
           className="
-            mt-20
-            grid gap-14
+            mt-10 sm:mt-16 lg:mt-20
+            grid gap-10 lg:gap-14
             lg:grid-cols-[1.2fr_0.8fr]
           "
         >
@@ -110,10 +112,10 @@ My goal is to bridge the worlds of software engineering, artificial intelligence
                 about-card
                 group
                 relative overflow-hidden
-                rounded-[32px]
+                rounded-[24px] sm:rounded-[32px]
                 border border-white/10
                 bg-white/5
-                p-8
+                p-5 sm:p-8
                 backdrop-blur-2xl
                 transition-all duration-500
                 hover:-translate-y-2
@@ -137,11 +139,11 @@ My goal is to bridge the worlds of software engineering, artificial intelligence
 
               <div className="relative z-10">
 
-                <p className="text-sm uppercase tracking-[0.35em] text-white/40">
+                <p className="text-xs sm:text-sm uppercase tracking-[0.28em] sm:tracking-[0.35em] text-white/40">
                   Tech Stack
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
 
                   {[
                     'React',
@@ -177,8 +179,8 @@ My goal is to bridge the worlds of software engineering, artificial intelligence
                         rounded-full
                         border border-white/10
                         bg-white/5
-                        px-4 py-2
-                        text-sm text-white/80
+                        px-3 py-1.5 sm:px-4 sm:py-2
+                        text-xs sm:text-sm text-white/80
                         backdrop-blur-xl
                       "
                     >
@@ -190,24 +192,24 @@ My goal is to bridge the worlds of software engineering, artificial intelligence
                 </div>
 
                 {/* Stats */}
-                <div className="mt-12 grid grid-cols-2 gap-6">
+                <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6">
 
                   <div>
-                    <h2 className="text-5xl font-black text-white">
+                    <h2 className="text-3xl sm:text-5xl font-black text-white">
                       600+
                     </h2>
 
-                    <p className="mt-2 text-sm text-white/50">
+                    <p className="mt-2 text-xs sm:text-sm text-white/50">
                       LeetCode Problems
                     </p>
                   </div>
 
                   <div>
-                    <h2 className="text-5xl font-black text-white">
+                    <h2 className="text-3xl sm:text-5xl font-black text-white">
                       10+
                     </h2>
 
-                    <p className="mt-2 text-sm text-white/50">
+                    <p className="mt-2 text-xs sm:text-sm text-white/50">
                       Projects Built
                     </p>
                   </div>
@@ -225,24 +227,24 @@ My goal is to bridge the worlds of software engineering, artificial intelligence
         {/* Marquee */}
         <div
           className="
-            relative mt-24
+            relative mt-14 sm:mt-24
             overflow-hidden
             border-y border-white/[0.05]
             bg-white/[0.012]
-            py-[18px]
+            py-3 sm:py-[18px]
           "
         >
 
-          <div className="marquee-track flex w-max items-center gap-7">
+          <div className="marquee-track flex w-max items-center gap-5 sm:gap-7">
 
             {[...skillCategories, ...skillCategories].map((s, i) => (
 
               <span
                 key={i}
                 className="
-                  flex items-center gap-7
+                  flex items-center gap-5 sm:gap-7
                   whitespace-nowrap
-                  text-[15px]
+                  text-xs sm:text-[15px]
                   tracking-wide
                   text-white/25
                 "

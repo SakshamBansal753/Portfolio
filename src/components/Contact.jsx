@@ -27,13 +27,15 @@ const Contact = () => {
 	 }).to('#f-left-leaf', {
 		 y: '-50', duration: 1, ease: 'power1.inOut'
 	 }, '<')
+
+	 return () => titleSplit.revert();
 	})
  return (
-  <footer id="contact" className="relative max-w-full">
-    <div className="max-w-full mx-auto px-6  text-xl ml-5">
+  <footer id="contact" className="relative max-w-full overflow-hidden">
+    <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 lg:px-16 py-16 sm:py-24">
        <p
           className="
-            mb-6 text-sm uppercase tracking-[0.45em]
+            mb-4 sm:mb-6 text-xs sm:text-sm uppercase tracking-[0.3em] sm:tracking-[0.45em]
             text-white/40 hover:text-white transition-colors
           "
         >
@@ -43,22 +45,22 @@ const Contact = () => {
         <div className="flex justify-between max-w-[1000px]">
           <h1
             className="
-             contacthead
+              contacthead
               max-w-full
-              text-2xl md:text-6xl
-              font-black leading-[0.9]
+              text-3xl sm:text-4xl md:text-6xl
+              font-black leading-tight md:leading-[0.9]
               text-white
-               pb-6
+              pb-4 sm:pb-6
             "
           >
             Let's Connect and Collaborate
           </h1>
         </div>
       {/* Header Section */}
-   
+
 
       {/* Content Section */}
-      <div className="flex flex-col items-center text-center gap-14 mt-14">
+      <div className="flex flex-col items-center text-center gap-10 sm:gap-14 mt-10 sm:mt-14">
 
         <h2 className="text-2xl md:text-3xl font-semibold text-white/90">
           Where to Find Me
@@ -66,30 +68,30 @@ const Contact = () => {
 
         {/* Address */}
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-base sm:text-lg font-semibold text-white">
             My College
           </h3>
-          <p className="text-white/60 max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-white/60 max-w-md leading-relaxed">
             Madhav Institue of Technology and Science, Gole Ka Mandir , Gwalior - 474011.
           </p>
         </div>
 
         {/* Contact */}
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-base sm:text-lg font-semibold text-white">
             Contact Us
           </h3>
-         
-          <p className="text-white/60">kanhabansal563@gmail.com</p>
+
+          <p className="text-sm sm:text-base text-white/60 break-all">kanhabansal563@gmail.com</p>
         </div>
 
         {/* Socials */}
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-base sm:text-lg font-semibold text-white">
             Socials
           </h3>
 
-          <div className="flex items-center justify-center gap-6 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-12">
             {socials.map((social) => (
               <a
                 key={social.name}
@@ -104,16 +106,16 @@ const Contact = () => {
                   hover:scale-110
                 "
               >
-                <img src={social.icon} className="w-5 h-5" />
+                <img src={social.icon} alt={social.name} className="w-5 h-5 object-contain" />
               </a>
             ))}
           </div>
         </div>
-<div className='mt-12'>
+        <div className='mt-6 sm:mt-12'>
 
-</div>
+        </div>
         {/* Image */}
-      
+
       </div>
     </div>
   </footer>

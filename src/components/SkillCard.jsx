@@ -1,17 +1,33 @@
 
+import { useState } from 'react'
+
 const SkillCard = ({
   title,
   icon,
   image,
 }) => {
+  const [flipped, setFlipped] = useState(false)
+
+  const handleToggle = () => setFlipped((prev) => !prev)
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleToggle()
+    }
+  }
 
   return (
 
     <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      onClick={handleToggle}
+      onKeyDown={handleKeyDown}
       className="
         group
         relative
-        h-[190px]
+        h-[185px] sm:h-[195px]
         w-full
         cursor-pointer
       "
@@ -20,24 +36,25 @@ const SkillCard = ({
 
       {/* OUTER GLOW */}
       <div
-        className="
+        className={`
           absolute inset-0
-          rounded-[30px]
+          rounded-[24px] sm:rounded-[30px]
           bg-white/[0.02]
           opacity-0
           blur-2xl
           transition-all duration-700
           group-hover:opacity-100
           group-hover:scale-110
-        "
+          ${flipped ? 'opacity-100 scale-110' : ''}
+        `}
       />
 
       {/* CARD */}
       <div
-        className="
+        className={`
           relative h-full w-full
 
-          rounded-[30px]
+          rounded-[24px] sm:rounded-[30px]
 
           transition-all duration-700
           ease-[cubic-bezier(0.22,1,0.36,1)]
@@ -45,7 +62,8 @@ const SkillCard = ({
           [transform-style:preserve-3d]
 
           group-hover:[transform:rotateY(180deg)_translateY(-6px)]
-        "
+          ${flipped ? '[transform:rotateY(180deg)_translateY(-6px)]' : ''}
+        `}
       >
 
         {/* FRONT */}
@@ -53,7 +71,7 @@ const SkillCard = ({
           className="
             absolute inset-0
             overflow-hidden
-            rounded-[30px]
+            rounded-[24px] sm:rounded-[30px]
 
             border border-white/10
 
@@ -121,7 +139,7 @@ const SkillCard = ({
               relative z-10
               flex h-full flex-col
               justify-between
-              p-6
+              p-4 sm:p-5 lg:p-6
             "
           >
 
@@ -169,7 +187,7 @@ const SkillCard = ({
                 className="
                   text-[10px]
                   uppercase
-                  tracking-[0.38em]
+                  tracking-[0.3em] sm:tracking-[0.38em]
                   text-white/35
                 "
               >
@@ -178,10 +196,10 @@ const SkillCard = ({
 
               <h2
                 className="
-                  mt-3
-                  text-[30px]
+                  mt-2
+                  text-lg sm:text-xl xl:text-[24px]
                   font-black
-                  leading-none
+                  leading-tight
                   text-white
                 "
               >
@@ -190,7 +208,7 @@ const SkillCard = ({
 
               <div
                 className="
-                  mt-4
+                  mt-3
                   flex items-center gap-2
                 "
               >
@@ -198,7 +216,8 @@ const SkillCard = ({
                 <div className="h-2 w-2 rounded-full bg-cyan-300 animate-pulse" />
 
                 <p className="text-xs text-white/40">
-                  Hover to reveal
+                  <span className="sm:hidden">Tap to reveal</span>
+                  <span className="hidden sm:inline">Hover to reveal</span>
                 </p>
 
               </div>
@@ -214,7 +233,7 @@ const SkillCard = ({
           className="
             absolute inset-0
             overflow-hidden
-            rounded-[30px]
+            rounded-[24px] sm:rounded-[30px]
 
             border border-white/10
 
@@ -269,7 +288,7 @@ const SkillCard = ({
               relative z-10
               flex h-full flex-col
               justify-between
-              p-6
+              p-4 sm:p-5 lg:p-6
             "
           >
 
@@ -310,13 +329,13 @@ const SkillCard = ({
             {/* BOTTOM */}
             <div>
 
-  
+
               <h2
                 className="
-                  mt-3
-                  text-4xl
+                  mt-2
+                  text-lg sm:text-2xl xl:text-3xl
                   font-black
-                  leading-none
+                  leading-tight
                   text-white
                 "
               >
@@ -325,11 +344,11 @@ const SkillCard = ({
 
               <p
                 className="
-                  mt-3
-                  max-w-[90%]
-                  text-sm
+                  mt-2
+                  max-w-[95%]
+                  text-xs sm:text-sm
                   leading-relaxed
-                  text-white/60
+                  text-white/70
                 "
               >
                 Building immersive and scalable modern digital experiences.

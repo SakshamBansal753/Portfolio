@@ -12,66 +12,101 @@ import Hobbies from './components/Hobbies'
 import Contact from './components/Contact'
 
 gsap.registerPlugin(ScrollTrigger,SplitText)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const App = () => {
 
   useGSAP(() => {
-const headsplit = new SplitText(".heading", { type: "chars,words" })
-      const parasplit = new SplitText(".para", { type: "lines" })
-    const maskedtimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#main",
-        start: "top top",
-        end: "+=1600",
-        scrub: 1.5,
-        pin: true,
-      
-      }
+    const headsplit = new SplitText(".heading", { type: "chars,words" })
+    const parasplit = new SplitText(".para", { type: "lines" })
+
+    const mm = gsap.matchMedia()
+
+    const buildMaskedTimeline = ({ end, maskSize, navWidth, navTop, navPy, navRadius }) => {
+      const maskedtimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#main",
+          start: "top top",
+          end,
+          scrub: 1.5,
+          pin: true,
+        }
+      })
+
+      maskedtimeline
+        .to(".will-fade", {
+          opacity: 0,
+          y: -40,
+          stagger: 0.2,
+          ease: "power2.out",
+        })
+        .to(".masked-img", {
+          maskSize,
+          WebkitMaskSize: maskSize,
+          duration: 1,
+          ease: "power2.inOut",
+        })
+        .to('.navbar', {
+          opacity: 1,
+          width: navWidth,
+          paddingTop: navPy,
+          paddingBottom: navPy,
+          backgroundColor: 'rgba(15,15,15,0.6)',
+          backdropFilter: 'blur(12px)',
+          border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: navRadius,
+          top: navTop,
+          duration: 1,
+          ease: 'power2.out',
+        })
+        .from(headsplit.chars, {
+          yPercent: 100,
+          duration: 1.8,
+          ease: "expo.out",
+          stagger: 0.06,
+          opacity: 0,
+        })
+        .from(parasplit.lines, {
+          yPercent: 100,
+          duration: 1.8,
+          ease: "expo.out",
+          stagger: 0.3,
+          opacity: 0,
+        })
+    }
+
+    mm.add("(max-width: 767px)", () => {
+      buildMaskedTimeline({
+        end: "+=1000",
+        maskSize: "650%",
+        navWidth: "calc(100% - 24px)",
+        navTop: "12px",
+        navPy: "10px",
+        navRadius: "999px",
+      })
     })
 
-    // Fade intro content
-maskedtimeline
-
-.to(".will-fade", {
-  opacity: 0,
-  y: -40,
-  stagger: 0.2,
-  ease: "power2.out",
-})
-
-
-.to(".masked-img", {
-  maskSize: "300%",
-  WebkitMaskSize: "300%",
-  duration: 1,
-  ease: "power2.inOut",
-})
-.to('.navbar', {
-  opacity: 1,
-  width: '72%',
-  paddingTop: '12px',
-  paddingBottom: '12px',
-  backgroundColor: 'rgba(15,15,15,0.45)',
-  backdropFilter: 'blur(12px)',
-  border: '1px solid rgba(255,255,255,0.08)',
-  borderRadius: '999px',
-  top: '20px',
-  duration: 1,
-  ease: 'power2.out',
-})
-.from(headsplit.chars, {
-        yPercent: 100,
-        duration: 1.8,
-        ease: "expo.out",
-        stagger: 0.06,
-        opacity: 0,
-      }).from(parasplit.lines, {
-        yPercent: 100,
-        duration: 1.8,
-        ease: "expo.out",
-        stagger: 0.3,
-        opacity: 0,
+    mm.add("(min-width: 768px) and (max-width: 1023px)", () => {
+      buildMaskedTimeline({
+        end: "+=1300",
+        maskSize: "400%",
+        navWidth: "92%",
+        navTop: "16px",
+        navPy: "12px",
+        navRadius: "999px",
       })
+    })
+
+    mm.add("(min-width: 1024px)", () => {
+      buildMaskedTimeline({
+        end: "+=1600",
+        maskSize: "300%",
+        navWidth: "72%",
+        navTop: "20px",
+        navPy: "12px",
+        navRadius: "999px",
+      })
+    })
 
 const achievehead=new SplitText(".achievement-heading", { type: "chars,words" })
 
@@ -229,15 +264,18 @@ achievetimeline.from(achievehead.chars,{
     duration: 1.1,
     ease: 'expo.out',
   })
-   ScrollTrigger.refresh() 
+   ScrollTrigger.refresh()
   return () => {
+    mm.revert()
+    headsplit.revert()
+    parasplit.revert()
     headingSplit.revert()
     paraSplit.revert()
     projectsplit.revert()
     achievehead.revert()
     hobbyhead.revert()
   }
-  
+
 
   }, [])
 
@@ -252,13 +290,13 @@ achievetimeline.from(achievehead.chars,{
           flex flex-col items-center justify-center
           text-center
           pointer-events-none
-          px-6
-         font-serif
+          px-5 sm:px-6
+          font-serif
         "
       >
 
         {/* Small Intro */}
-        <p className="mb-6 text-sm uppercase tracking-[0.45em] text-white/40">
+        <p className="mb-4 sm:mb-6 text-[11px] sm:text-sm uppercase tracking-[0.25em] sm:tracking-[0.45em] text-white/40">
           Saksham Bansal • Portfolio
         </p>
 
@@ -266,9 +304,9 @@ achievetimeline.from(achievehead.chars,{
         <h1
           className="
             max-w-6xl
-            text-5xl font-black leading-[0.9]
+            text-3xl sm:text-5xl md:text-7xl lg:text-8xl
+            font-black leading-[0.95] md:leading-[0.9]
             text-white
-            md:text-8xl
             radial-gradient
           "
         >
@@ -279,11 +317,11 @@ achievetimeline.from(achievehead.chars,{
         {/* Description */}
         <p
           className="
-            mt-70 max-w-2xl
-            text-base leading-relaxed
+            mt-32 sm:mt-44 md:mt-52 lg:mt-60
+            max-w-sm sm:max-w-2xl
+            text-sm sm:text-base md:text-lg
+            leading-relaxed
             text-white/60
-            md:text-lg
-            
           "
         >
           Scroll down to explore my projects creative ideas 
@@ -292,14 +330,14 @@ achievetimeline.from(achievehead.chars,{
         </p>
 
         {/* Scroll Indicator */}
-        <div className="mt-1 flex flex-col items-center">
+        <div className="mt-4 flex flex-col items-center">
 
-          <p className="mb-3 text-xs uppercase tracking-[0.35em] text-white/40">
+          <p className="mb-2 sm:mb-3 text-[10px] sm:text-xs uppercase tracking-[0.28em] sm:tracking-[0.35em] text-white/40">
             Scroll Down
           </p>
 
-          <div className="flex h-14 w-8 justify-center rounded-full border border-white/20">
-            <div className="mt-2 h-3 w-3 animate-bounce rounded-full bg-white/70" />
+          <div className="flex h-11 w-7 sm:h-14 sm:w-8 justify-center rounded-full border border-white/20">
+            <div className="mt-2 h-2.5 w-2.5 sm:h-3 sm:w-3 animate-bounce rounded-full bg-white/70" />
           </div>
 
         </div>
@@ -312,7 +350,7 @@ achievetimeline.from(achievehead.chars,{
         className="
           masked-img
           relative
-          min-h-screen
+          min-h-dvh
           overflow-hidden
         "
       >

@@ -119,7 +119,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative h-screen w-full overflow-hidden"
+      className="relative min-h-dvh h-dvh w-full overflow-hidden"
     >
 
       {/* Background Video */}
@@ -136,10 +136,11 @@ const Hero = () => {
       {/* Hide VEO */}
       <img
         src="/images/black.png"
+        alt=""
         className="
           absolute bottom-0 left-0
           z-[2]
-          h-16 w-full
+          h-12 sm:h-16 w-full
           object-cover
         "
       />
@@ -154,13 +155,14 @@ const Hero = () => {
       <div
         className="
           relative z-10
-          flex h-full items-center justify-between
-          px-8 md:px-20
+          flex h-full items-center justify-between gap-6 lg:gap-10
+          px-5 sm:px-8 md:px-14 lg:px-20
+          pt-20 pb-16
         "
       >
 
         {/* LEFT CONTENT */}
-        <div className="max-w-5xl">
+        <div className="w-full max-w-5xl">
 
           <HeroCube />
 
@@ -168,10 +170,9 @@ const Hero = () => {
           <p
             className="
               para
-              relative top-24
-              mb-2
-              text-sm uppercase
-              tracking-[0.35em]
+              mb-3 sm:mb-4
+              text-xs sm:text-sm uppercase
+              tracking-[0.22em] sm:tracking-[0.35em]
               text-white/50
             "
           >
@@ -182,11 +183,14 @@ const Hero = () => {
           <h1
             className="
               heading
-              text-[6rem]
+              text-[clamp(3.2rem,15vw,6rem)]
+              sm:text-[6.5rem]
+              md:text-[7.5rem]
+              lg:text-[9.5rem]
+              xl:text-[11rem]
               font-black
-              leading-[0.85]
+              leading-[0.88]
               text-white
-              md:text-[11rem]
             "
           >
             Saksham <br />
@@ -197,18 +201,18 @@ const Hero = () => {
           <p
             className="
               para
-              mt-6
+              mt-5 sm:mt-6
               max-w-2xl
-              text-base leading-relaxed
+              text-sm sm:text-base md:text-lg
+              leading-relaxed
               text-white/70
-              md:text-lg
             "
           >
            Passionate Full Stack Developer, AI Engineer, and Neuroscience enthusiast
           </p>
 
           {/* Buttons */}
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-7 sm:mt-10 flex flex-wrap gap-3 sm:gap-4">
 
             <a
               href="#projects"
@@ -216,7 +220,7 @@ const Hero = () => {
                 rounded-full
                 border border-white/10
                 bg-white/10
-                px-6 py-3
+                px-5 py-2.5 sm:px-6 sm:py-3
                 text-sm font-medium text-white
                 backdrop-blur-xl
                 transition-all duration-300
@@ -231,7 +235,7 @@ const Hero = () => {
               className="
                 rounded-full
                 border border-white/10
-                px-6 py-3
+                px-5 py-2.5 sm:px-6 sm:py-3
                 text-sm font-medium
                 text-white/80
                 transition-all duration-300
@@ -243,10 +247,34 @@ const Hero = () => {
 
           </div>
 
+          {/* Mobile Badges */}
+          <div className="mt-7 flex flex-wrap gap-3 md:hidden">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/10 px-4 py-2.5 backdrop-blur-xl">
+              <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-400 animate-pulse" />
+              <div>
+                <p className="text-xs font-medium text-white leading-tight">
+                  Available for Work
+                </p>
+                <p className="text-[11px] text-white/50 leading-tight">
+                  Freelance & full-time
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-2.5 backdrop-blur-xl">
+              <p className="text-xl font-bold text-white leading-none">
+                3+
+              </p>
+              <p className="mt-1 text-[11px] text-white/60 leading-none">
+                Years Exp.
+              </p>
+            </div>
+          </div>
+
         </div>
 
         {/* RIGHT BADGES */}
-        <div className="hidden md:flex flex-col gap-4">
+        <div className="hidden md:flex shrink-0 flex-col gap-4">
 
           {/* Work Badge */}
           <div
@@ -260,15 +288,15 @@ const Hero = () => {
             "
           >
 
-            <div className="h-3 w-3 rounded-full bg-green-400 animate-pulse" />
+            <div className="h-3 w-3 shrink-0 rounded-full bg-green-400 animate-pulse" />
 
             <div>
 
-              <p className="text-sm font-medium text-white">
+              <p className="text-sm font-medium text-white whitespace-nowrap">
                 Available for Work
               </p>
 
-              <p className="text-xs text-white/50">
+              <p className="text-xs text-white/50 whitespace-nowrap">
                 Open to freelance & full-time
               </p>
 
@@ -291,7 +319,7 @@ const Hero = () => {
               3+
             </p>
 
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-white/60 whitespace-nowrap">
               Years Experience
             </p>
 
@@ -312,20 +340,20 @@ const Hero = () => {
           bg-black/20
           backdrop-blur-md
 
-          py-[18px]
+          py-3 sm:py-[18px]
         "
       >
 
-        <div className="marquee-track flex w-max items-center gap-7">
+        <div className="marquee-track flex w-max items-center gap-5 sm:gap-7">
 
           {[...skillCategories, ...skillCategories].map((s, i) => (
 
             <span
               key={i}
               className="
-                flex items-center gap-7
+                flex items-center gap-5 sm:gap-7
                 whitespace-nowrap
-                text-[15px]
+                text-xs sm:text-[15px]
                 tracking-wide
                 text-white/25
               "

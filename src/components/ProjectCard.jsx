@@ -20,6 +20,9 @@ const ProjectCard = ({
 
   useEffect(() => {
     const card = cardRef.current;
+    if (!card || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
 
     const handleMouseMove = (e) => {
       const rect = card.getBoundingClientRect();
@@ -67,12 +70,12 @@ const ProjectCard = ({
       className="
         relative
         overflow-hidden
-        rounded-[28px]
+        rounded-[22px] sm:rounded-[28px]
         border border-white/10
         bg-[#070707]
         w-full
         max-w-full
-        min-h-[420px]
+        lg:min-h-[420px]
         grid
         grid-cols-1
         lg:grid-cols-2
@@ -85,13 +88,14 @@ const ProjectCard = ({
       {/* Glow */}
       <div
         className="
+          pointer-events-none
           absolute
           top-1/2
           left-1/2
           -translate-x-1/2
           -translate-y-1/2
-          w-[400px]
-          h-[400px]
+          w-[260px] sm:w-[400px]
+          h-[260px] sm:h-[400px]
           bg-emerald-500/10
           blur-[120px]
           z-0
@@ -99,7 +103,7 @@ const ProjectCard = ({
       />
 
       {/* LEFT CONTENT */}
-      <div className="relative z-10 flex flex-col justify-between p-6 lg:p-10">
+      <div className="relative z-10 flex flex-col justify-between p-5 sm:p-7 lg:p-10">
         <div>
           {/* Type Badge */}
           <div
@@ -107,30 +111,33 @@ const ProjectCard = ({
               inline-flex
               items-center
               gap-2
-              px-4
-              py-2
+              px-3 sm:px-4
+              py-1.5 sm:py-2
               rounded-full
               border border-emerald-400/20
               bg-emerald-400/5
               text-emerald-300
-              text-xs
-              tracking-[0.2em]
+              text-[10px] sm:text-xs
+              tracking-[0.15em] sm:tracking-[0.2em]
             "
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400"></span>
             {type}
           </div>
 
           {/* Subtitle */}
-          <p className="mt-6 text-zinc-400 text-sm">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="mt-5 text-zinc-400 text-sm">
+              {subtitle}
+            </p>
+          )}
 
           {/* Title */}
           <h1
             className="
               mt-4
-              text-3xl
+              text-2xl
+              sm:text-3xl
               md:text-4xl
               font-bold
               leading-tight
@@ -141,22 +148,22 @@ const ProjectCard = ({
           </h1>
 
           {/* Description */}
-          <p className="mt-5 text-zinc-400 leading-relaxed max-w-xl">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl">
             {description}
           </p>
 
           {/* Tech Stack */}
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mt-5 sm:mt-6">
             {tech.map((item, index) => (
               <div
                 key={index}
                 className="
-                  px-4
-                  py-2
+                  px-3 sm:px-4
+                  py-1.5 sm:py-2
                   rounded-full
                   border border-white/10
                   text-zinc-300
-                  text-xs
+                  text-[11px] sm:text-xs
                   tracking-wider
                 "
               >
@@ -166,24 +173,63 @@ const ProjectCard = ({
           </div>
         </div>
 
-        {/* Bottom Stats */}
-        <div className="flex items-center gap-10 mt-10">
+        {/* Bottom Stats + Mobile Buttons */}
+        <div className="flex items-end justify-between gap-4 mt-8 lg:mt-10">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-lg sm:text-2xl font-bold text-white leading-tight">
               {type}
             </h2>
 
-            <p className="text-zinc-500 text-sm mt-1">
+            <p className="text-zinc-500 text-xs sm:text-sm mt-1">
               Project Type
             </p>
           </div>
 
-        
+          <div className="flex lg:hidden shrink-0 gap-2.5">
+            <a
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${title} GitHub repository`}
+              className="
+                w-11 h-11
+                rounded-full
+                border border-white/10
+                bg-white/5
+                backdrop-blur-xl
+                flex items-center justify-center
+                transition-all duration-300
+                hover:bg-white/10
+                text-white
+              "
+            >
+              <FaGithubSquare color="white" size={26} />
+            </a>
+
+            <a
+              href={projectLink}
+              aria-label={`Open ${title}`}
+              className="
+                w-11 h-11
+                rounded-full
+                border border-white/10
+                bg-white/5
+                backdrop-blur-xl
+                flex items-center justify-center
+                transition-all duration-300
+                hover:bg-white/10
+                text-white
+                text-xl
+              "
+            >
+              ↗
+            </a>
+          </div>
         </div>
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="relative z-10 flex items-center justify-center  ">
+      <div className="relative z-10 flex items-center justify-center p-4 pt-0 sm:p-6 sm:pt-0 lg:p-6 lg:pl-0">
         {/* Floating Glow */}
         <motion.div
           animate={{
@@ -196,9 +242,10 @@ const ProjectCard = ({
             ease: "easeInOut",
           }}
           className="
+            pointer-events-none
             absolute
-            w-[300px]
-            h-[300px]
+            w-[220px] sm:w-[300px]
+            h-[220px] sm:h-[300px]
             rounded-full
             bg-emerald-500/20
             blur-[100px]
@@ -216,22 +263,26 @@ const ProjectCard = ({
             ease: "easeInOut",
           }}
           src={image}
-          alt="project"
+          alt={title}
           className="
             relative
             z-10
             w-full
             max-w-[700px]
-            h-[500px]
-            rounded-2xl
+            aspect-[4/3]
+            sm:aspect-[16/10]
+            lg:aspect-auto
+            lg:h-[440px]
+            object-cover
+            rounded-xl sm:rounded-2xl
             border border-white/10
             shadow-[0_0_60px_rgba(0,255,170,0.12)]
           "
         />
       </div>
 
-      {/* Buttons */}
-      <div className="absolute bottom-6 right-6 z-20 flex gap-3">
+      {/* Desktop Floating Buttons */}
+      <div className="hidden lg:flex absolute bottom-6 right-6 z-20 gap-3">
         {/* GitHub */}
         <a
           href={githubLink}

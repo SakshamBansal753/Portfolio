@@ -62,33 +62,20 @@ body {
   -webkit-mask-position: center;
   mask-position: center;
 
-  -webkit-mask-size: 20%;
-  mask-size: 20%;
+  -webkit-mask-size: 50%;
+  mask-size: 50%;
+}
+
+@media (min-width: 768px) {
+  .masked-img {
+    -webkit-mask-size: 20%;
+    mask-size: 20%;
+  }
 }
 
 @layer components {
     main {
         @apply w-full overflow-x-hidden;
-    }
-
-    nav {
-        @apply fixed z-50 w-full text-lg;
-
-        div {
-            @apply flex md:flex-row flex-col md:justify-between items-center gap-5 py-5 lg:px-0 px-5 container mx-auto;
-        }
-
-        p {
-            @apply font-modern-negra text-3xl -mb-2;
-        }
-
-        a {
-            @apply cursor-pointer text-nowrap md:text-base font-modern-negra ;
-        }
-
-        ul {
-            @apply flex-center lg:gap-12 gap-7;
-        }
     }
 
     .noisy {
@@ -137,10 +124,6 @@ body {
                 }
             }
         }
-    }
-
-    video {
-        @apply w-full md:h-[100%] h-1/2 absolute bottom-0 left-0 top-0 md:object-contain object-bottom object-cover;
     }
 
     #cocktails {

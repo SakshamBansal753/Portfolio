@@ -105,8 +105,8 @@ export default function PixelSphere({
     <canvas
       ref={canvasRef}
       style={{
-        width: `${width}px`,
-        height: `${height}px`,
+        width: "100%",
+        height: "100%",
         display: "block",
         background: "transparent",
       }}
