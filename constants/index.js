@@ -44,7 +44,16 @@ const skillCategories = [
   "n8n",
   "Agentic AI",
   "Langchain",
-  "RAG"
+  "RAG",
+  "BCI",
+  "EEG",
+  "EMG",
+  "Generative AI",
+  "Unity",
+  "AR/VR",
+  "Hardware",
+  "ESP32",
+  "Temp"
 ];
 
 
@@ -93,8 +102,38 @@ const socials = [
 ];
 
  const projects = [
-  {
+      {
     id: 1,
+
+    title: "GitAI (gitai-assistant)",
+
+    description:
+      "Open-source agentic AI CLI & Python SDK published on PyPI that turns natural language into deterministic Git and GitHub operations across 12 isolated FastMCP stdio tools — featuring Groq 5-model failover, zero-secret Clerk OAuth2 via Cloudflare Worker proxy, AES-128 Fernet SQLite storage, and hardened input/XSS/CSRF/path-traversal guards.",
+
+    type: "AGENTIC AI",
+
+    tech: [
+      "Python",
+      "LangChain",
+      "FastMCP",
+      "Groq",
+      "Git",
+      "ChromaDB",
+      "SQLAlchemy",
+      "Cloudflare Workers",
+    ],
+
+    image:
+      "/images/GITAI.png",
+
+    githubLink:
+      "https://github.com/SakshamBansal753/gitai",
+
+    projectLink:
+      "https://gitai-website.vercel.app/",
+  },
+  {
+    id: 2,
     title: "Redefine Gaming Website",
 
     description:
@@ -118,63 +157,71 @@ const socials = [
     projectLink:
       "https://cool-frontend-94k9.vercel.app/",
   },
-   {
-    id: 2,
-
-    title: "GitAI",
-
-    description:
-      "An agentic AI System which automate the github platform along with simple LLM Query",
-
-    type: "AGENTIC AI",
-
-    tech: [
-      "Langchain",
-      "MCP",
-      "Git",
-      "Groq",
-      "Python",
-      
-    ],
-
-    image:
-      "/images/GITAI.png",
-
-    githubLink:
-      "https://github.com/SakshamBansal753/gitai",
-
-    projectLink:
-      "https://github.com/SakshamBansal753/gitai",
-  },
+ 
   {
     id: 6,
 
-    title: "Skild",
+    title: "Automated Wheelchair",
 
     description:
-      "Built and created a skills sharing platform with Clerk authentication, realtime features, analytics integration, and scalable backend architecture.",
+      "A Unity-based 3D wheelchair simulation integrating Brain-Computer Interface (BCI), cognitive intent recognition, and UDP communication to explore intelligent assistive mobility systems.",
 
-    type: "FULL STACK",
+    type: "Brain Computing Interface + Hardware",
 
     tech: [
-      "TanStack",
-      "Tailwind",
-      "Clerk",
-      "Firebase",
-      "PostHog",
-      "GSAP",
+      "Unity",
+      "BCI",
       "Python",
+      "Jupiter",
+      "Blender",
+      "Hardware",
+      "ESP32",
+      "Jetsen"
     ],
 
     image:
-      "/images/skild.png",
+      "/images/wheelchair.jpeg",
 
     githubLink:
-      "https://github.com/yourusername/skild",
+      "https://github.com/SakshamBansal753/Automated-Wheelchair",
 
     projectLink:
-      "https://cool-frontend-6syf.vercel.app/",
+      "https://github.com/SakshamBansal753/Automated-Wheelchair/blob/main/demo.mp4",
   },
+   {
+    id: 7,
+
+    title: "Automated Robot Finger ",
+
+    description:
+      "This project focuses on developing an automated robotic finger controlled using EMG (Electromyography) signals.The system captures muscle activity through OpenBCI hardware, processes the signals using Python, and sends commands to a microcontroller to control robotic finger movement.The main objective is to develop a BCI-based assistive robotic system that can help individuals with limited finger mobility.",
+
+    type: "Brain Computing Interface + Hardware",
+
+    tech: [
+      "Unity",
+      "BCI",
+      "Python",
+      "Jupiter",
+      "Blender",
+      "Hardware",
+      "ESP32",
+      "Jetsen",
+      "EEG",
+      "EMG",
+      "OpenBCI"
+    ],
+
+    image:
+      "/images/finger.jpeg",
+
+    githubLink:
+     "https://github.com/SakshamBansal753/Automated-Robot-finger-",
+
+    projectLink:
+      "https://github.com/SakshamBansal753/Automated-Wheelchair/blob/main/demo.mp4",
+  },
+
 
   {
     id: 3,
@@ -229,31 +276,35 @@ const socials = [
       "https://github.com/SakshamBansal753/Instruction-Fine-Tunner-LLM",
   },
 
-  {
+    {
     id: 5,
 
-    title: "EchoNet",
+    title: "Discord Lab",
 
     description:
-      "A social media application with super smooth functionality designed for connecting people through realtime interactions.",
+      "Modular Discord-native agentic AI assistant built with Python & discord.py featuring category-routed tool orchestration, Groq/Gemini multi-provider fallback, SSRF-safe live web RAG, deterministic SymPy/NumPy/Matplotlib math & plotting, live gaming intelligence (Steam, FreeToGame, CheapShark), yfinance stock analysis with server-isolated watchlists, domain scope guardrails, and secret-redacting logging.",
 
-    type: "FULL STACK",
+    type: "AGENTIC AI",
 
     tech: [
-      "React",
       "Python",
-      "Tailwind",
-      "SQL",
+      "discord.py",
+      "RAG",
+      "SymPy",
+      "NumPy",
+      "yfinance",
+      "Groq",
+      "SQLite",
     ],
 
     image:
-      "/images/echo.png",
+      "/images/discord.png",
 
     githubLink:
-      "https://github.com/SakshamBansal753/EchoNet",
+      "https://github.com/SakshamBansal753/DIscord-Bot",
 
     projectLink:
-      "https://github.com/SakshamBansal753/EchoNet",
+      "https://github.com/SakshamBansal753/DIscord-Bot/tree/bot",
   },
    
 ];

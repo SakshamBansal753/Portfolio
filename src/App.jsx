@@ -169,7 +169,7 @@ achievetimeline.from(achievehead.chars,{
     y: 70,
     opacity: 0,
     stagger: 0.08,
-    duration: 0.3,
+    duration: 0.2,
     ease: 'power3.out',
   }, '-=0.5')
 

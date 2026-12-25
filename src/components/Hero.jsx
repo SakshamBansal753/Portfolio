@@ -204,10 +204,7 @@ const Hero = () => {
               md:text-lg
             "
           >
-            Crafting immersive digital experiences with
-            modern frontend engineering, smooth animations,
-            scalable backend systems, and cinematic UI
-            interactions.
+           Passionate Full Stack Developer, AI Engineer, and Neuroscience enthusiast
           </p>
 
           {/* Buttons */}
@@ -291,7 +288,7 @@ const Hero = () => {
           >
 
             <p className="text-3xl font-bold text-white">
-              2+
+              3+
             </p>
 
             <p className="text-sm text-white/60">

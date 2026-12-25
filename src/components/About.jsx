@@ -85,25 +85,19 @@ const About = () => {
                 md:text-lg
               "
             >
-              I’m a passionate Full Stack Developer and AI Engineering enthusiast
-              who enjoys building scalable web applications and intelligent systems
+             I’m a passionate Full Stack Developer, AI Engineer, and Neuroscience enthusiast pursuing a B.Tech in Artificial Intelligence and Data Science. I am driven by curiosity and a desire to build scalable applications, intelligent systems, and innovative technologies that solve real-world problems
               that solve real-world problems.
 
               <br /><br />
-
-              I specialize in creating immersive frontend experiences,
-              robust backend systems, and modern digital products with
-              smooth interactions and performance-driven engineering.
-
+I specialize in creating immersive frontend experiences, robust backend architectures, and performance-driven digital products. From designing fluid interfaces with React, GSAP, and Framer Motion to engineering scalable APIs, distributed systems, and AI-powered workflows using FastAPI, PostgreSQL, and modern AI frameworks, I enjoy transforming complex ideas into elegant digital experiences.
               <br /><br />
-
-              I have solved 600+ problems on LeetCode, strengthening my
-              understanding of algorithms, system design, and software architecture.
-
+              My interests extend beyond conventional software engineering into Agentic AI, Large Language Models, Generative AI, autonomous systems, and intelligent architectures. I am fascinated by how machines can reason, interact with their environments, and perform meaningful tasks through carefully engineered systems.
               <br /><br />
+             Beyond artificial intelligence, I have a deep interest in Computational Neuroscience, Neural Engineering, and human cognition. My work explores electrophysiological signals, EEG, EMG, multimodal physiological data, digital signal processing, and deep learning to better understand the relationship between the human brain and computational systems. Through hands-on experimentation, neurotechnology development, and research in physiological stress recognition, I aim to explore how artificial intelligence can help interpret and extend human cognitive capabilities.
+             <br/><br/>
+             Having solved 1,100+ problems on LeetCode, I continuously strengthen my understanding of algorithms, system design, and software architecture, while challenging myself to approach complex problems with both analytical thinking and creativity.
 
-              My goal is to blend creativity with engineering to build
-              impactful experiences that feel cinematic, intelligent, and meaningful.
+My goal is to bridge the worlds of software engineering, artificial intelligence, and neuroscience to create impactful experiences that feel cinematic, intelligent, futuristic, and meaningful — building technology that not only understands the world, but brings us closer to understanding ourselves.
             </p>
 
           </div>
@@ -164,7 +158,17 @@ const About = () => {
                     "Three.js",
                     "DeepLearning",
                    "Agentic AI",
-                    "N8N"
+                    "N8N",
+                    "Langchain",
+                    "RAG",
+                    "BCI",
+                    "EEG",
+                    "EMG",
+                    "Generative AI",
+                    "Unity",
+                    "AR/VR",
+                    "Hardware",
+                    "ESP32",
                   ].map((tech) => (
 
                     <div
