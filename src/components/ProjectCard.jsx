@@ -1,4 +1,4 @@
-import { FaGithubSquare } from "react-icons/fa"; 
+import { FaGithub } from "react-icons/fa"; 
 // ProjectCard.jsx
 
 import  { useEffect, useRef } from "react";
@@ -194,16 +194,17 @@ const ProjectCard = ({
               className="
                 w-11 h-11
                 rounded-full
+                overflow-hidden
                 border border-white/10
-                bg-white/5
+                bg-black/60
                 backdrop-blur-xl
                 flex items-center justify-center
                 transition-all duration-300
-                hover:bg-white/10
+                hover:scale-105
                 text-white
               "
             >
-              <FaGithubSquare color="white" size={26} />
+              <FaGithub color="white" className="w-full h-full" />
             </a>
 
             <a
@@ -291,19 +292,18 @@ const ProjectCard = ({
           className="
             w-12
             h-12
-            
             rounded-full
+            overflow-hidden
             border border-white/10
-            bg-black/40
+            bg-black/60
             backdrop-blur-xl
             flex items-center justify-center
             hover:scale-110
             transition-all duration-300
             text-white
-            text-lg
           "
         >
-          <FaGithubSquare color="white" size={32}/>
+          <FaGithub color="white" className="w-full h-full" />
         </a>
 
         {/* Arrow */}
